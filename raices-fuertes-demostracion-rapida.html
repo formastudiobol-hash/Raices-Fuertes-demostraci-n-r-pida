@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raíces Fuertes - Soluciones Inmobiliarias | Santa Cruz de la Sierra, Bolivia</title>
+    <!-- Favicon con la imagen solicitada -->
+    <link rel="icon" type="image/png" href="logo-raices-fuertes.png">
+    
+    <!-- Google Fonts: Playfair Display (Elegancia/Lujo) y Plus Jakarta Sans (Modernidad) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --forest-green: #0B3B2C;
+            --forest-dark: #062319;
+            --forest-light: #134E3E;
+            --gold-brown-grad: linear-gradient(135deg, #D4AF37 0%, #A06932 50%, #6E441B 100%);
+            --gold-solid: #C5A059;
+            --cream-bg: #F9F6F0;
+            --white: #FFFFFF;
+            --text-dark: #1E2923;
+            --text-gray: #65756C;
+            --border-gold: rgba(212, 175, 55, 0.3);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--forest-dark);
+            z-index: 1000;
+            box-shadow: 0 4px 25px rgba(6, 35, 25, 0.3);
+            border-bottom: 2px solid var(--gold-solid);
+        }
+
+        .navbar {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 52px;
+            width: 52px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--gold-solid);
+            background: var(--white);
+        }
+
+        .logo-text-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--white);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-subtitle {
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: var(--gold-brown-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cream-bg);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-solid);
+        }
+
+        .nav-cta {
+            background: var(--gold-brown-grad) !important;
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(160, 105, 50, 0.3);
+        }
+
+        .nav-cta:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 650px;
+            background: linear-gradient(135deg, rgba(6, 35, 25, 0.9), rgba(11, 59, 44, 0.8)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 950px;
+            z-index: 2;
+            margin-top: 30px;
+        }
+
+        .hero-badge {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold-solid);
+            color: #F1D994;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.6rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .hero-content h1 span {
+            background: var(--gold-brown-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #D2DCD6;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* --- SEARCH FILTER WIDGET --- */
+        .search-widget-container {
+            padding: 0 5%;
+            position: relative;
+            z-index: 10;
+            margin-top: -65px;
+        }
+
+        .search-widget {
+            background: var(--white);
+            border-top: 4px solid var(--gold-solid);
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(6, 35, 25, 0.2);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 20px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-group {
+            text-align: left;
+        }
+
+        .search-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .search-group select, .search-group input {
+            width: 100%;
+            padding: 12px;
+            background: var(--cream-bg);
+            border: 1px solid #D1DBD5;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-group select:focus, .search-group input:focus {
+            border-color: var(--gold-solid);
+            background: var(--white);
+        }
+
+        .btn-search {
+            background: var(--gold-brown-grad);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(160, 105, 50, 0.3);
+        }
+
+        .btn-search:hover {
+            opacity: 0.95;
+            transform: scale(1.02);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .section-about {
+            padding: 120px 5%;
+            background: var(--white);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--forest-green);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-text h2 span {
+            background: var(--gold-brown-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            margin-bottom: 35px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--cream-bg);
+            padding: 22px;
+            border-radius: 10px;
+            border-left: 4px solid var(--gold-solid);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(11, 59, 44, 0.08);
+        }
+
+        .feature-card h4 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: var(--forest-green);
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin: 0;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-visual img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(11, 59, 44, 0.15);
+            border: 2px solid var(--border-gold);
+        }
+
+        /* --- PROPERTIES SECTION --- */
+        .properties-section {
+            padding: 120px 5%;
+            background: var(--cream-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--forest-green);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 45px;
+        }
+
+        .tab-btn {
+            background: var(--white);
+            border: 1px solid #D1DBD5;
+            padding: 10px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--forest-green);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--forest-green);
+            color: var(--white);
+            border-color: var(--forest-green);
+            box-shadow: 0 4px 15px rgba(11, 59, 44, 0.2);
+        }
+
+        .properties-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+            gap: 35px;
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid #E2E8E4;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(11, 59, 44, 0.12);
+            border-color: var(--gold-solid);
+        }
+
+        .property-img-container {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .property-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .property-card:hover .property-img-container img {
+            transform: scale(1.05);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--forest-green);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid var(--gold-solid);
+        }
+
+        .property-price {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: var(--forest-dark);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            border: 1px solid var(--gold-solid);
+        }
+
+        .property-content {
+            padding: 25px;
+        }
+
+        .property-location {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .property-location i {
+            color: var(--gold-solid);
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            margin-bottom: 15px;
+        }
+
+        .property-specs {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 1px solid #EAEFEA;
+            border-bottom: 1px solid #EAEFEA;
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .property-specs span i {
+            color: var(--gold-solid);
+            margin-right: 5px;
+        }
+
+        .btn-detail {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--cream-bg);
+            color: var(--forest-green);
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: 1px solid #D1DBD5;
+        }
+
+        .btn-detail:hover {
+            background: var(--gold-brown-grad);
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--forest-dark);
+            color: var(--white);
+            padding: 80px 5% 30px 5%;
+            border-top: 3px solid var(--gold-solid);
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--gold-solid);
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #C1D0C8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--gold-solid);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #8A9E94;
+            font-size: 0.85rem;
+        }
+
+        /* --- WHATSAPP FLOATING BUTTON --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media(max-width: 968px) {
+            .search-widget {
+                grid-template-columns: 1fr 1fr;
+            }
+            .about-container, .footer-content {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo-container">
+                <img src="logo-raices-fuertes.png" alt="Raíces Fuertes" class="logo-img">
+                <div class="logo-text-box">
+                    <span class="logo-title">Raíces Fuertes</span>
+                    <span class="logo-subtitle">Soluciones Inmobiliarias</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#quienes-somos">Quiénes somos</a></li>
+                <li><a href="#propiedades">Propiedades</a></li>
+                <li><a href="https://wa.me/59170000000?text=Hola%20Raíces%20Fuertes,%20deseo%20asesoramiento%20inmobiliario." class="nav-cta" target="_blank">Contactar</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Estabilidad y Crecimiento en Santa Cruz</span>
+            <h1>Construye tu futuro sobre <span>raíces fuertes</span></h1>
+            <p>Especialistas en la comercialización de bienes raíces residenciales y corporativos con sólida trayectoria, confianza y respaldo en Bolivia.</p>
+        </div>
+    </section>
+
+    <!-- SEARCH FILTER WIDGET -->
+    <div class="search-widget-container">
+        <div class="search-widget">
+            <div class="search-group">
+                <label>Operación</label>
+                <select id="filter-operacion">
+                    <option value="todos">Todas</option>
+                    <option value="Venta">Venta</option>
+                    <option value="Alquiler">Alquiler</option>
+                    <option value="Anticrético">Anticrético</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <label>Tipo de Propiedad</label>
+                <select id="filter-tipo">
+                    <option value="todos">Todos</option>
+                    <option value="Casa">Casa</option>
+                    <option value="Departamento">Departamento</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <label>Ubicación / Zona</label>
+                <select id="filter-zona">
+                    <option value="todos">Todas las zonas</option>
+                    <option value="Equipetrol">Equipetrol</option>
+                    <option value="Las Palmas">Las Palmas</option>
+                    <option value="Urbarí">Urbarí</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <label>Inversión Máx.</label>
+                <select>
+                    <option>$us 180,000</option>
+                    <option>$us 300,000</option>
+                    <option>$us 500,000+</option>
+                </select>
+            </div>
+            <button class="btn-search" onclick="filtrarPropiedades()"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+        </div>
+    </div>
+
+    <!-- QUIÉNES SOMOS -->
+    <section class="section-about" id="quienes-somos">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>Solidez, Arraigo y <span>Visión Urbana</span></h2>
+                <p>Así como un árbol robusto crece con raíces profundas y ramas orientadas al futuro, en Raíces Fuertes cimentamos cada transacción inmobiliaria sobre pilares de seguridad jurídica, confianza absoluta y plusvalía garantizada en Santa Cruz de la Sierra.</p>
+                <div class="about-features">
+                    <div class="feature-card">
+                        <h4>Confianza</h4>
+                        <p>Transparencia y claridad legal en cada paso.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Experiencia</h4>
+                        <p>Trayectoria consolidada en el mercado cruceño.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Arraigo</h4>
+                        <p>Conocimiento profundo de cada zona residencial.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Crecimiento</h4>
+                        <p>Inversiones inteligentes que multiplican tu valor.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <img src="https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80" alt="Arquitectura y Desarrollo en Santa Cruz">
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPIEDADES SECTION -->
+    <section class="properties-section" id="propiedades">
+        <div class="section-header">
+            <h2>Propiedades Destacadas</h2>
+            <p>Inmuebles seleccionados con altos estándares de calidad y ubicación estratégica.</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="setTab('todos', this)">Todos</button>
+            <button class="tab-btn" onclick="setTab('Venta', this)">Venta</button>
+            <button class="tab-btn" onclick="setTab('Alquiler', this)">Alquiler</button>
+            <button class="tab-btn" onclick="setTab('Anticrético', this)">Anticrético</button>
+        </div>
+
+        <div class="properties-grid" id="grid-propiedades">
+            <!-- Tarjeta 1 -->
+            <div class="property-card" data-operacion="Venta" data-tipo="Departamento" data-zona="Equipetrol">
+                <div class="property-img-container">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Departamento Equipetrol">
+                    <span class="property-badge">Venta</span>
+                    <div class="property-price">$us 160,000</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-location"><i class="fa-solid fa-location-dot"></i> Equipetrol Norte, Santa Cruz</div>
+                    <h3 class="property-title">Exclusivo Departamento Residencial</h3>
+                    <div class="property-specs">
+                        <span><i class="fa-solid fa-bed"></i> 3 Dorm.</span>
+                        <span><i class="fa-solid fa-bath"></i> 2 Baños</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 125 m²</span>
+                    </div>
+                    <a href="https://wa.me/59170000000?text=Hola%20Raíces%20Fuertes,%20me%20interesa%20el%20Departamento%20en%20Equipetrol%20($us%20160,000)" target="_blank" class="btn-detail">Consultar por WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="property-card" data-operacion="Alquiler" data-tipo="Casa" data-zona="Las Palmas">
+                <div class="property-img-container">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Casa Las Palmas">
+                    <span class="property-badge">Alquiler</span>
+                    <div class="property-price">$us 1,500 / mes</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-location"><i class="fa-solid fa-location-dot"></i> Barrio Las Palmas, Santa Cruz</div>
+                    <h3 class="property-title">Amplia Residencia con Jardín</h3>
+                    <div class="property-specs">
+                        <span><i class="fa-solid fa-bed"></i> 4 Dorm.</span>
+                        <span><i class="fa-solid fa-bath"></i> 5 Baños</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 400 m²</span>
+                    </div>
+                    <a href="https://wa.me/59170000000?text=Hola%20Raíces%20Fuertes,%20me%20interesa%20la%20Residencia%20en%20Las%20Palmas" target="_blank" class="btn-detail">Consultar por WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="property-card" data-operacion="Anticrético" data-tipo="Departamento" data-zona="Urbarí">
+                <div class="property-img-container">
+                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Departamento Urbarí">
+                    <span class="property-badge">Anticrético</span>
+                    <div class="property-price">$us 70,000</div>
+                </div>
+                <div class="property-content">
+                    <div class="property-location"><i class="fa-solid fa-location-dot"></i> Barrio Urbarí, Santa Cruz</div>
+                    <h3 class="property-title">Moderno Departamento Céntrico</h3>
+                    <div class="property-specs">
+                        <span><i class="fa-solid fa-bed"></i> 2 Dorm.</span>
+                        <span><i class="fa-solid fa-bath"></i> 2 Baños</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 110 m²</span>
+                    </div>
+                    <a href="https://wa.me/59170000000?text=Hola%20Raíces%20Fuertes,%20me%20interesa%20el%20Anticrético%20en%20Urbarí" target="_blank" class="btn-detail">Consultar por WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo-container" style="margin-bottom: 15px;">
+                    <img src="logo-raices-fuertes.png" alt="Raíces Fuertes" class="logo-img">
+                    <div class="logo-text-box">
+                        <span class="logo-title" style="color: white;">Raíces Fuertes</span>
+                        <span class="logo-subtitle">Soluciones Inmobiliarias</span>
+                    </div>
+                </div>
+                <p>Tu socio estratégico inmobiliario en Santa Cruz de la Sierra, Bolivia. Cimentando seguridad, crecimiento y confianza en cada operación.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <a href="#">Inicio</a>
+                <a href="#quienes-somos">Quiénes somos</a>
+                <a href="#propiedades">Propiedades</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p><i class="fa-solid fa-location-dot" style="color: var(--gold-solid);"></i> Av. San Martín, Equipetrol, Santa Cruz</p>
+                <p><i class="fa-solid fa-phone" style="color: var(--gold-solid);"></i> +591 3 348XXXX</p>
+                <p><i class="fa-solid fa-envelope" style="color: var(--gold-solid);"></i> contacto@raicesfuertes.bo</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Raíces Fuertes - Soluciones Inmobiliarias. Todos los derechos reservados. Desarrollado con estándar senior de alto impacto.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/59170000000?text=Hola%20Raíces%20Fuertes,%20deseo%20asesoramiento%20personalizado." class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT DE FILTRADO INTERACTIVO -->
+    <script>
+        function filtrarPropiedades() {
+            const opSeleccionada = document.getElementById('filter-operacion').value;
+            const tipoSeleccionado = document.getElementById('filter-tipo').value;
+            const zonaSeleccionada = document.getElementById('filter-zona').value;
+
+            const tarjetas = document.querySelectorAll('.property-card');
+
+            tarjetas.forEach(card => {
+                const op = card.getAttribute('data-operacion');
+                const tipo = card.getAttribute('data-tipo');
+                const zona = card.getAttribute('data-zona');
+
+                let matchOp = (opSeleccionada === 'todos' || op === opSeleccionada);
+                let matchTipo = (tipoSeleccionado === 'todos' || tipo === tipoSeleccionado);
+                let matchZona = (zonaSeleccionada === 'todos' || zona === zonaSeleccionada);
+
+                if (matchOp && matchTipo && matchZona) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function setTab(operacion, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.getElementById('filter-operacion').value = operacion;
+            filtrarPropiedades();
+        }
+    </script>
+</body>
+</html>
